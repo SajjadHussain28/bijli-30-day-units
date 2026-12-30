@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30-Day Electricity Units Calculator for Pakistan</title>
+<meta name="description" content="Meter read after more than 30 days? Enter your units and days to see how many belong to this bill and how many should move to the next one.">
+<style>
+  body{font:17px/1.6 system-ui,sans-serif;background:#f4f6f4;color:#17231c;margin:0;padding:24px 16px}
+  main{max-width:620px;margin:auto}
+  .card{background:#fff;border:1px solid #d5ddd7;border-radius:12px;padding:22px;margin:20px 0}
+  h1{font-size:1.7rem;line-height:1.25;margin:0 0 10px} h2{font-size:1.2rem;margin:28px 0 6px}
+  label{display:block;margin:14px 0 4px;font-weight:600}
+  input{width:100%;box-sizing:border-box;padding:11px;font:inherit;border:1px solid #7f8f85;border-radius:8px}
+  output{display:block;margin-top:18px;padding:14px;background:#e9f3ec;border-radius:8px}
+  code{background:#e9ecea;padding:1px 5px;border-radius:4px}
+  a{color:#0b6b3a} footer{color:#52615a;font-size:.9rem;margin-top:32px}
+</style>
+</head>
+<body>
+<main>
+  <h1>30-day electricity units calculator</h1>
+  <p>Meter readers in Pakistan sometimes come a few days late. The extra days add units, and those units can push a home past 200 for the month. This page works out how many units belong to the current bill.</p>
+  <div class="card">
+    <label for="u">Units since the last reading</label>
+    <input id="u" type="number" min="0" step="1" value="208" inputmode="numeric">
+    <label for="d">Days between the two readings</label>
+    <input id="d" type="number" min="1" step="1" value="33" inputmode="numeric">
+    <output id="r" for="u d"></output>
+  </div>
+  <h2>How it works</h2>
+  <p>Divide the units by the days, then multiply by 30. With 208 units over 33 days, the daily average is about 6.3 units, so 189 stay on this bill and 19 move to the next.</p>
+  <p>The 30-day rule comes from clause 6.1.1.1 of NEPRA's Consumer Service Manual. The result is an estimate. Your supplier may round it differently.</p>
+  <h2>Where to find the two dates</h2>
+  <p>Look for the reading date on this month's bill and on last month's bill. Count the days between them. The present and previous readings on the bill give you the units.</p>
+  <h2>What the units will cost</h2>
+  <p>This page only counts units. If GEPCO is your supplier, put the result into the <a href="https://gepco-bill.pk/gepco-bill-calculator/">full GEPCO bill calculator</a> to see an estimate with taxes.</p>
+  <footer>Made for GEPCO Bill Guide, an independent website. Not connected with GEPCO, NEPRA or any government office.</footer>
+</main>
+<script>
+  const u = document.getElementById('u'), d = document.getElementById('d'), r = document.getElementById('r');
+  function show() {
+    const units = Number(u.value), days = Number(d.value);
+    if (u.value === '' || !(units >= 0) || !(days >= 1)) { r.textContent = 'Enter units and at least 1 day.'; return; }
+    const perDay = units / days;
+    if (days <= 30) {
+      r.textContent = 'About ' + perDay.toFixed(1) + ' units a day. The reading is not late, so all ' + units + ' units belong to this bill.';
+      return;
+    }
+    const billed = Math.round(perDay * 30), moved = units - billed;
+    let text = 'About ' + perDay.toFixed(1) + ' units a day. This bill: ' + billed + ' units. Next bill: ' + moved + ' units.';
+    if (units > 200 && billed <= 200) text += ' That keeps the month at or under 200 units.';
+    r.textContent = text;
+  }
+  u.addEventListener('input', show); d.addEventListener('input', show); show();
+</script>
+</body>
+</html>
